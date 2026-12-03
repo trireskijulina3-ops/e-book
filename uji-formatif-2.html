@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Formatif Bab 2 | E-Modul التَّسَوُّقُ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #0d9488; --primary-dark: #0f766e; --primary-light: #ccfbf1;
+    --secondary: #f59e0b; --dark: #1f2937; --gray: #6b7280;
+    --light: #f9fafb; --white: #ffffff;
+    --success: #10b981; --danger: #dc2626;
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+  }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); scroll-behavior: smooth; }
+  .arabic { font-family: 'Amiri', 'Traditional Arabic', serif; direction: rtl; }
+
+  /* NAVBAR */
+  .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: var(--shadow); z-index: 1000; padding: 1rem 0; }
+  .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+  .nav-logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-logo span:first-child { font-family: 'Amiri', serif; }
+  .nav-badge { background: var(--secondary); color: var(--white); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.75rem; font-weight: 600; }
+  .nav-menu { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+  .nav-menu a { color: var(--dark); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+  .nav-menu a:hover { color: var(--primary); }
+  .btn-save { background: var(--secondary); color: var(--white); padding: 0.5rem 1.1rem; border-radius: 25px; border: none; font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .btn-save:hover { background: #d97706; transform: translateY(-2px); }
+  .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary); }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: var(--white); display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 2rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%); }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero h1 { font-family: 'Amiri', serif; font-size: 4rem; margin-bottom: 1rem; animation: fadeInDown 1s ease; }
+  .hero h2 { font-size: 2rem; margin-bottom: 1.5rem; animation: fadeInDown 1s ease 0.3s both; }
+  .hero p { font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.95; animation: fadeInUp 1s ease 0.6s both; }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease 0.9s both; }
+  .btn { padding: 0.875rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; display: inline-block; cursor: pointer; border: none; font-size: 1rem; }
+  .btn-primary { background: var(--white); color: var(--primary); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+  .btn-outline:hover { background: var(--white); color: var(--primary); }
+  .hero-stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; animation: fadeInUp 1s ease 1.2s both; }
+  .stat-item { background: rgba(255,255,255,0.15); padding: 1rem 1.5rem; border-radius: 12px; min-width: 120px; }
+  .stat-item .num { font-size: 1.75rem; font-weight: bold; display: block; }
+  .stat-item .label { font-size: 0.85rem; opacity: 0.9; }
+
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 3rem; }
+  .section-title h2 { font-size: 2.5rem; color: var(--primary-dark); margin-bottom: 0.5rem; }
+  .section-title p { color: var(--gray); font-size: 1.1rem; }
+  .section-title .arabic-title { font-family: 'Amiri', serif; color: var(--primary); font-size: 2rem; margin-bottom: 0.5rem; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+  .about-card { background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow); transition: transform 0.3s; border-top: 4px solid var(--primary); }
+  .about-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .about-card .icon { width: 60px; height: 60px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+  .about-card h3 { color: var(--primary-dark); margin-bottom: 0.75rem; }
+  .about-card p { color: var(--gray); }
+
+  /* COMPETENCIES */
+  .competencies { background: var(--white); }
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .comp-item { padding: 1.5rem; background: var(--light); border-radius: 12px; border-left: 4px solid var(--secondary); transition: all 0.3s; }
+  .comp-item:hover { background: var(--primary-light); border-left-color: var(--primary); }
+  .comp-item h4 { color: var(--primary-dark); margin-bottom: 0.5rem; }
+  .comp-item p { color: var(--gray); font-size: 0.95rem; }
+
+  /* CURRICULUM */
+  .curriculum { background: var(--light); }
+  .bab-group { margin-bottom: 3rem; }
+  .bab-group-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 3px solid var(--primary); flex-wrap: wrap; }
+  .bab-group-header.uts { border-bottom-color: var(--secondary); }
+  .bab-group-header.uas { border-bottom-color: var(--danger); }
+  .bab-group-header.praktik { border-bottom-color: #059669; }
+  .bab-group-badge { padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: var(--white); }
+  .badge-dasar { background: var(--primary); }
+  .badge-uts { background: var(--secondary); }
+  .badge-praktik { background: #059669; }
+  .badge-uas { background: var(--danger); }
+  .bab-group-title { font-size: 1.5rem; color: var(--primary-dark); font-weight: 700; }
+  .bab-group-desc { color: var(--gray); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+  .chapters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .chapter-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s; display: flex; flex-direction: column; cursor: pointer; }
+  .chapter-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .chapter-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--white); padding: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .chapter-card.uts .chapter-header { background: linear-gradient(135deg, var(--secondary), #d97706); }
+  .chapter-card.uas .chapter-header { background: linear-gradient(135deg, var(--danger), #991b1b); }
+  .chapter-card.quiz .chapter-header { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+  .chapter-number { width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: bold; flex-shrink: 0; }
+  .chapter-info h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .chapter-info .arabic { font-size: 1.05rem; opacity: 0.9; }
+  .chapter-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .chapter-body p { color: var(--gray); margin-bottom: 1rem; font-size: 0.95rem; flex: 1; }
+  .chapter-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .meta-tag { background: var(--primary-light); color: var(--primary-dark); padding: 0.2rem 0.65rem; border-radius: 15px; font-size: 0.75rem; font-weight: 600; }
+  .chapter-btn { background: var(--primary); color: var(--white); padding: 0.6rem 1.25rem; border-radius: 25px; font-size: 0.9rem; display: inline-block; transition: background 0.3s; border: none; cursor: pointer; font-weight: 600; text-align: center; }
+  .chapter-btn:hover { background: var(--primary-dark); }
+  .chapter-card.uts .chapter-btn { background: var(--secondary); }
+  .chapter-card.uts .chapter-btn:hover { background: #b45309; }
+  .chapter-card.uas .chapter-btn { background: var(--danger); }
+  .chapter-card.uas .chapter-btn:hover { background: #991b1b; }
+  .chapter-card.quiz .chapter-btn { background: #7c3aed; }
+  .chapter-card.quiz .chapter-btn:hover { background: #5b21b6; }
+
+  /* AUTHOR */
+  .author { background: var(--white); }
+  .author-card { max-width: 700px; margin: 0 auto; background: linear-gradient(135deg, var(--primary-light), var(--white)); border-radius: 20px; padding: 3rem; text-align: center; box-shadow: var(--shadow); }
+  .author-avatar { width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: bold; margin: 0 auto 1.5rem; box-shadow: var(--shadow-lg); }
+  .author-card h3 { color: var(--primary-dark); font-size: 1.75rem; margin-bottom: 0.5rem; }
+  .author-card .position { color: var(--primary); font-weight: 600; margin-bottom: 0.25rem; }
+  .author-card .institution { color: var(--gray); margin-bottom: 1.5rem; }
+  .author-card p { color: var(--dark); margin-bottom: 1.5rem; line-height: 1.8; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: var(--white); padding: 3rem 2rem 1rem; text-align: center; }
+  .footer-content { max-width: 1200px; margin: 0 auto; }
+  .footer-logo { font-family: 'Amiri', serif; font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+  .footer-nav { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
+  .footer-nav a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; }
+  .footer-nav a:hover { color: var(--primary); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem; color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: flex-start; justify-content: center; padding: 1rem; overflow-y: auto; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: var(--white); border-radius: 15px; max-width: 900px; width: 100%; margin: 2rem auto; animation: modalIn 0.3s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--white); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; border-radius: 15px 15px 0 0; }
+  .modal-header.uts { background: linear-gradient(135deg, var(--secondary), #b45309); }
+  .modal-header.uas { background: linear-gradient(135deg, var(--danger), #991b1b); }
+  .modal-header.quiz { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+  .modal-header h2 { font-size: 1.25rem; }
+  .modal-close { background: rgba(255,255,255,0.2); color: var(--white); border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 1.25rem; cursor: pointer; }
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+  .modal-body { padding: 2rem; }
+  .modal-body h3 { color: var(--primary-dark); margin: 1.5rem 0 1rem; font-size: 1.25rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--light); }
+  .modal-body h3:first-child { margin-top: 0; }
+  .modal-body h4 { color: var(--primary); margin: 1.25rem 0 0.5rem; font-size: 1.05rem; }
+  .modal-body p { color: var(--dark); margin-bottom: 1rem; line-height: 1.8; }
+  .modal-body ul, .modal-body ol { padding-left: 1.5rem; color: var(--dark); margin-bottom: 1rem; }
+  .modal-body ul li, .modal-body ol li { margin-bottom: 0.5rem; }
+
+  .vocab-list { list-style: none; padding: 0; }
+  .vocab-item { background: var(--light); padding: 0.85rem 1.1rem; border-radius: 10px; margin-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; border-left: 3px solid var(--primary); }
+  .vocab-arabic { font-family: 'Amiri', serif; font-size: 1.35rem; color: var(--primary-dark); direction: rtl; flex: 1; min-width: 140px; }
+  .vocab-translit { color: var(--gray); font-style: italic; font-size: 0.85rem; }
+  .vocab-meaning { font-weight: 600; color: var(--dark); }
+
+  .dialog-box { background: var(--light); padding: 1.25rem; border-radius: 12px; margin-bottom: 0.85rem; border-left: 4px solid var(--primary); }
+  .dialog-speaker { font-weight: bold; color: var(--primary-dark); margin-bottom: 0.4rem; font-size: 0.85rem; }
+  .dialog-arabic { font-family: 'Amiri', serif; font-size: 1.25rem; direction: rtl; text-align: right; color: var(--dark); margin-bottom: 0.4rem; line-height: 2; }
+  .dialog-translation { color: var(--gray); font-size: 0.9rem; font-style: italic; }
+  .dialog-translit { font-style: italic; color: var(--gray); margin-bottom: 0.25rem; font-size: 0.9rem; }
+  .dialog-source { color: var(--primary); font-size: 0.8rem; margin-top: 0.4rem; font-weight: 600; }
+
+  .info-banner { background: linear-gradient(135deg, var(--primary-light), var(--white)); border: 2px solid var(--primary); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1rem; }
+  .info-banner .icon { width: 45px; height: 45px; background: var(--primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .info-banner .text strong { color: var(--primary-dark); display: block; margin-bottom: 0.25rem; }
+  .info-banner .text span { color: var(--gray); font-size: 0.85rem; }
+
+  .action-card { background: linear-gradient(135deg, var(--secondary), #d97706); color: var(--white); padding: 1.5rem; border-radius: 12px; text-align: center; margin-top: 1.5rem; }
+  .action-card h4 { color: var(--white); margin-bottom: 0.5rem; }
+  .action-card p { color: rgba(255,255,255,0.95); margin-bottom: 1rem; font-size: 0.9rem; }
+  .action-btn { display: inline-block; background: var(--white); color: var(--secondary); padding: 0.65rem 1.5rem; border-radius: 50px; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer; font-size: 0.9rem; margin: 0.25rem; }
+  .action-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .action-btn.outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+
+  /* QUIZ */
+  .quiz-container { max-width: 750px; margin: 0 auto; }
+  .quiz-progress { background: var(--light); height: 10px; border-radius: 5px; margin-bottom: 1.5rem; overflow: hidden; }
+  .quiz-progress-bar { height: 100%; background: linear-gradient(90deg, var(--secondary), #d97706); width: 0%; transition: width 0.4s ease; }
+  .quiz-question { background: var(--white); padding: 1.75rem; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 1.25rem; border-top: 4px solid var(--secondary); }
+  .quiz-question h4 { color: #92400e; margin-bottom: 0.75rem; font-size: 1rem; }
+  .quiz-options { display: grid; gap: 0.6rem; }
+  .quiz-option { padding: 0.85rem 1.1rem; background: var(--light); border: 2px solid transparent; border-radius: 10px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.65rem; }
+  .quiz-option:hover { border-color: var(--secondary); background: #fef3c7; }
+  .quiz-option.correct { border-color: var(--success); background: #d1fae5; }
+  .quiz-option.wrong { border-color: var(--danger); background: #fee2e2; }
+  .quiz-option .option-letter { width: 28px; height: 28px; background: var(--secondary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; font-size: 0.85rem; }
+  .quiz-option.correct .option-letter { background: var(--success); }
+  .quiz-option.wrong .option-letter { background: var(--danger); }
+
+  .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .tf-btn { padding: 1rem; background: var(--light); border: 2px solid transparent; border-radius: 10px; cursor: pointer; transition: all 0.3s; text-align: center; font-weight: 600; }
+  .tf-btn:hover { border-color: var(--secondary); }
+  .tf-btn.correct { border-color: var(--success); background: #d1fae5; color: #065f46; }
+  .tf-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #991b1b; }
+  .tf-btn .icon { font-size: 1.75rem; display: block; margin-bottom: 0.3rem; }
+
+  .match-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .match-col h5 { color: #92400e; margin-bottom: 0.6rem; text-align: center; font-size: 0.9rem; }
+  .match-item { padding: 0.75rem; background: var(--light); border: 2px solid transparent; border-radius: 10px; margin-bottom: 0.4rem; text-align: center; }
+  .match-item.matched { border-color: var(--success); background: #d1fae5; }
+  .match-item.wrong-match { border-color: var(--danger); background: #fee2e2; }
+  .match-arabic { font-family: 'Amiri', serif; font-size: 1.2rem; direction: rtl; }
+  .match-select { width: 100%; padding: 0.5rem; border: 2px solid var(--light); border-radius: 8px; background: var(--white); font-size: 0.85rem; cursor: pointer; }
+  .match-select:focus { outline: none; border-color: var(--secondary); }
+
+  .fill-input { width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--light); border-radius: 10px; font-family: 'Amiri', serif; font-size: 1.15rem; direction: rtl; text-align: right; }
+  .fill-input:focus { outline: none; border-color: var(--secondary); }
+  .fill-input.correct { border-color: var(--success); background: #d1fae5; }
+  .fill-input.wrong { border-color: var(--danger); background: #fee2e2; }
+
+  .quiz-feedback { margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 10px; display: none; font-size: 0.9rem; }
+  .quiz-feedback.show { display: block; animation: fadeIn 0.3s; }
+  .quiz-feedback.correct { background: #d1fae5; color: #065f46; border-left: 4px solid var(--success); }
+  .quiz-feedback.wrong { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger); }
+  .quiz-feedback strong { display: block; margin-bottom: 0.2rem; }
+
+  .quiz-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 0.75rem; flex-wrap: wrap; }
+  .qbtn { padding: 0.75rem 1.5rem; border-radius: 50px; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; border: none; font-size: 0.9rem; }
+  .qbtn-primary { background: var(--secondary); color: var(--white); }
+  .qbtn-primary:hover { background: #b45309; }
+  .qbtn-outline { background: var(--white); color: var(--secondary); border: 2px solid var(--secondary); }
+  .qbtn-outline:hover { background: var(--secondary); color: var(--white); }
+  .qbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .quiz-result { text-align: center; padding: 2rem 1.5rem; background: var(--white); border-radius: 15px; box-shadow: var(--shadow); }
+  .quiz-result .score { font-size: 3.5rem; font-weight: bold; color: var(--secondary); margin-bottom: 0.5rem; }
+  .quiz-result h3 { color: #92400e; margin-bottom: 0.75rem; font-size: 1.5rem; }
+  .quiz-result p { color: var(--gray); margin-bottom: 1rem; }
+  .quiz-result .grade { display: inline-block; padding: 0.4rem 1.5rem; border-radius: 25px; font-weight: bold; font-size: 1rem; margin-bottom: 1rem; }
+  .grade-A { background: #d1fae5; color: #065f46; }
+  .grade-B { background: #dbeafe; color: #1e40af; }
+  .grade-C { background: #fef3c7; color: #92400e; }
+  .grade-D { background: #fee2e2; color: #991b1b; }
+  .result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+  .result-stat { background: var(--light); padding: 0.85rem; border-radius: 10px; }
+  .result-stat .val { font-size: 1.5rem; font-weight: bold; color: var(--primary-dark); }
+  .result-stat .lbl { font-size: 0.8rem; color: var(--gray); }
+
+  /* UTS/UAS Specific */
+  .exam-info { background: linear-gradient(135deg, #fef3c7, var(--white)); border: 2px solid var(--secondary); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .exam-info h4 { color: #92400e; margin-bottom: 0.5rem; }
+  .exam-info p { color: var(--dark); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .narrative { background: linear-gradient(135deg, var(--primary-light), var(--white)); border: 2px solid var(--primary); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+  .narrative-label { font-weight: bold; color: var(--primary-dark); font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .narrative p { color: var(--dark); line-height: 1.8; font-size: 0.95rem; }
+  .narrative .arabic { font-size: 1.2rem; line-height: 2; margin: 0.5rem 0; padding: 0.75rem; background: var(--white); border-radius: 8px; border-right: 4px solid var(--primary); text-align: right; }
+
+  .essay-textarea { width: 100%; min-height: 120px; padding: 1rem; border: 2px solid var(--light); border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical; transition: border 0.3s; line-height: 1.6; }
+  .essay-textarea:focus { outline: none; border-color: var(--secondary); }
+  .essay-hint { background: #fef3c7; border-left: 4px solid var(--secondary); padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.85rem; color: #92400e; margin-top: 0.75rem; }
+  .char-count { text-align: right; font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem; }
+
+  .section-divider { margin: 3rem 0 1.5rem; padding-bottom: 0.75rem; border-bottom: 3px solid var(--secondary); display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .section-divider .badge { background: var(--secondary); color: var(--white); padding: 0.35rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+  .section-divider h2 { color: var(--primary-dark); font-size: 1.5rem; }
+
+  .review-section { margin-top: 2rem; text-align: left; }
+  .review-item { background: var(--light); padding: 1.25rem; border-radius: 10px; margin-bottom: 0.75rem; border-left: 4px solid var(--gray); }
+  .review-item.correct { border-left-color: var(--success); }
+  .review-item.wrong { border-left-color: var(--danger); }
+  .review-item .q-title { font-weight: 600; margin-bottom: 0.5rem; color: var(--primary-dark); }
+  .review-item .answer-info { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+  .review-item .answer-info strong { color: var(--dark); }
+
+  .essay-review { background: var(--white); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; box-shadow: var(--shadow); border-left: 4px solid var(--secondary); }
+  .essay-review h4 { color: var(--primary-dark); margin-bottom: 0.75rem; }
+  .essay-review .answer-box { background: var(--light); padding: 1rem; border-radius: 8px; margin-top: 0.75rem; color: var(--dark); line-height: 1.7; white-space: pre-wrap; }
+  .essay-review .answer-box.empty { color: var(--gray); font-style: italic; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 1rem; box-shadow: var(--shadow); }
+    .nav-menu.active { display: flex; }
+    .menu-toggle { display: block; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero h2 { font-size: 1.5rem; }
+    .section-title h2 { font-size: 1.75rem; }
+    section { padding: 3rem 1rem; }
+    .modal-body { padding: 1.25rem; }
+    .match-container, .tf-grid { grid-template-columns: 1fr; }
+    .bab-group-title { font-size: 1.25rem; }
+  }
+
+/* ===== Tambahan versi multi-halaman ===== */
+a.chapter-btn, a.qbtn, a.action-btn { text-decoration: none; }
+a.chapter-btn { display: inline-block; text-align: center; }
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chapter-btn.alt { background: #7c3aed; }
+.chapter-btn.alt:hover { background: #5b21b6; }
+.hero.compact { min-height: auto; padding: 7rem 2rem 2.5rem; }
+.hero.compact h1 { font-size: 2.2rem; animation: none; }
+.hero.compact h2 { font-size: 1.35rem; margin-bottom: 0.75rem; animation: none; }
+.hero.compact p { animation: none; margin-bottom: 0; }
+.hero.compact .bab-tag { display: inline-block; background: var(--secondary); color: var(--white); padding: 0.35rem 1.1rem; border-radius: 20px; font-weight: 600; font-size: 0.85rem; margin-bottom: 1rem; }
+.hero.compact.quiz { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+.hero.compact.uts { background: linear-gradient(135deg, var(--secondary) 0%, #d97706 100%); }
+.hero.compact.uas { background: linear-gradient(135deg, var(--danger) 0%, #991b1b 100%); }
+.sub-main { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.page-card { background: var(--white); border-radius: 15px; box-shadow: var(--shadow); }
+.page-nav { margin: 1.5rem 0 0; display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.page-nav a { background: var(--white); color: var(--primary-dark); border: 2px solid var(--primary); padding: 0.65rem 1.25rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.3s; }
+.page-nav a:hover { background: var(--primary); color: var(--white); }
+.page-nav a.alt { color: #5b21b6; border-color: #7c3aed; }
+.page-nav a.alt:hover { background: #7c3aed; color: var(--white); }
+.page-nav a.uts { color: #b45309; border-color: var(--secondary); }
+.page-nav a.uts:hover { background: var(--secondary); color: var(--white); }
+.page-nav a.uas { color: #991b1b; border-color: var(--danger); }
+.page-nav a.uas:hover { background: var(--danger); color: var(--white); }
+
+
+/* ===== Tema navy & emas (selaras dengan landing page) ===== */
+:root { --primary: #1E3E62; --primary-dark: #0B192C; --primary-light: #E2E8F0; --secondary: #B08D2B; }
+body { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; background: #F8FAFC; }
+.site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,175,55,0.25); }
+.site-nav { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.site-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.site-logo .ar { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 1.6rem; font-weight: 700; color: #0B192C; direction: rtl; }
+.site-logo .tx { font-size: 1.05rem; font-weight: 700; color: #1E3E62; border-left: 2px solid #D4AF37; padding-left: 0.75rem; }
+.site-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.site-links a { text-decoration: none; color: #1E293B; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+.site-links a:hover { color: #1E3E62; font-weight: 600; }
+.site-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: #0B192C; cursor: pointer; }
+@media (max-width: 768px) {
+  .site-toggle { display: block; }
+  .site-links { display: none; flex-direction: column; align-items: flex-start; gap: 1rem; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; padding: 1.5rem 2rem; box-shadow: 0 10px 25px -5px rgba(11,25,44,0.12); }
+  .site-links.active { display: flex; }
+}
+.hero.compact, .hero.compact.quiz { background: linear-gradient(135deg, #0B192C 0%, #1E3E62 100%); }
+.hero.compact.uts { background: linear-gradient(135deg, #0B192C 0%, #1E3E62 100%); border-bottom: 4px solid #D4AF37; }
+.hero.compact.uas { background: linear-gradient(135deg, #3b0a0a 0%, #991b1b 100%); border-bottom: 4px solid #D4AF37; }
+.hero.compact .bab-tag { background: #D4AF37; color: #0B192C; }
+.hero.compact h1 { color: #F4E8A2; }
+.page-card { border: 1px solid rgba(226,232,240,0.9); }
+.qbtn-primary { background: #1E3E62; }
+.qbtn-primary:hover { background: #0B192C; }
+.qbtn-outline { color: #1E3E62; border-color: #1E3E62; }
+.qbtn-outline:hover { background: #1E3E62; color: #fff; }
+.action-card { background: linear-gradient(135deg, #1E3E62, #0B192C); }
+.action-btn { color: #0B192C; }
+.action-btn.outline { color: #fff; }
+.page-nav a { color: #1E3E62; border-color: #1E3E62; }
+.page-nav a:hover { background: #1E3E62; color: #fff; }
+.page-nav a.alt, .page-nav a.uts { color: #8C6D18; border-color: #D4AF37; }
+.page-nav a.alt:hover, .page-nav a.uts:hover { background: #D4AF37; color: #0B192C; }
+.site-footer { background: #0B192C; color: #fff; padding: 2.5rem 1.5rem; text-align: center; margin-top: 1rem; }
+.site-footer .fl { font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 1.9rem; color: #D4AF37; }
+.site-footer p { opacity: 0.85; font-size: 0.9rem; }
+.site-footer .fn { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+.site-footer .fn a { color: #F4E8A2; text-decoration: none; font-size: 0.9rem; }
+.site-footer .fb { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1rem; margin-top: 0.5rem; opacity: 0.7; font-size: 0.82rem; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-nav">
+    <a href="../indeks.html#beranda" class="site-logo">
+      <span class="ar">التَّسَوُّقُ</span>
+      <span class="tx">E-Modul Arab</span>
+    </a>
+    <button class="site-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <ul class="site-links" id="navMenu">
+      <li><a href="../indeks.html#beranda">Beranda</a></li>
+      <li><a href="../indeks.html#tentang">Tentang</a></li>
+      <li><a href="../indeks.html#capaian">Capaian</a></li>
+      <li><a href="../indeks.html#daftar-bab">Daftar Bab</a></li>
+      <li><a href="../indeks.html#penulis">Penulis</a></li>
+    </ul>
+  </div>
+</header>
+<header class="hero compact quiz">
+  <div class="hero-content">
+    <span class="bab-tag">UJI FORMATIF BAB 02</span>
+    <h1 class="arabic">اِخْتِبَارٌ تَكْوِينِيٌّ</h1>
+    <h2>Jenis Pasar & Tempat Berbelanja</h2>
+    <p>10 soal interaktif dengan feedback langsung</p>
+  </div>
+</header>
+<main class="sub-main">
+  <div class="page-card">
+    <div class="modal-body">
+      <div id="quizRoot"></div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <a class="alt" href="../uji-formatif/uji-formatif-bab-01.html">← Uji Bab 1</a>
+    <a href="../materi/materi-bab-02.html">📖 Materi Bab 2</a>
+    <a class="alt" href="../uji-formatif/uji-formatif-bab-03.html">Uji Bab 3 →</a>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="fl">التَّسَوُّقُ</div>
+  <p>E-Modul Pembelajaran Bahasa Arab</p>
+  <div class="fn">
+    <a href="../indeks.html#beranda">Beranda</a>
+    <a href="../indeks.html#daftar-bab">Daftar Bab (1-10)</a>
+    <a href="../indeks.html#penulis">Identitas Penulis</a>
+  </div>
+  <div class="fb">© 2026 E-Modul التَّسَوُّقُ — Tri Reski Julina (IAIN Curup). Hak cipta dilindungi undang-undang.</div>
+</footer>
+<script>
+function toggleMenu() { document.getElementById('navMenu').classList.toggle('active'); }
+function closeMenu() { document.getElementById('navMenu').classList.remove('active'); }
+</script>
+<script>
+const QUIZ_BAB = 2;
+const QUIZ_DATA = [
+ {
+  "type": "multiple",
+  "q": "Apa arti <strong class=\"arabic\">السُّوقُ التَّقْلِيدِيُّ<\/strong>?",
+  "options": [
+   "Pasar Modern",
+   "Pasar Tradisional",
+   "Supermarket",
+   "Mal"
+  ],
+  "correct": 1,
+  "explanation": "<strong class=\"arabic\">السُّوقُ التَّقْلِيدِيُّ<\/strong> artinya \"Pasar Tradisional\"."
+ },
+ {
+  "type": "multiple",
+  "q": "Manakah istilah bahasa Arab untuk \"Supermarket\"?",
+  "options": [
+   "المَرْكَزُ التِّجَارِيُّ",
+   "السُّوبَرْمَارْكِت",
+   "الدُّكَّانُ",
+   "المَتْجَرُ الْكَبِير"
+  ],
+  "correct": 1,
+  "explanation": "<strong class=\"arabic\">السُّوبَرْمَارْكِت<\/strong> adalah kata serapan untuk \"Supermarket\"."
+ },
+ {
+  "type": "truefalse",
+  "q": "Pernyataan berikut benar atau salah?",
+  "statement": "<strong class=\"arabic\">الدُّكَّانُ<\/strong> artinya \"Toko Besar / Department Store\".",
+  "correct": false,
+  "explanation": "<strong class=\"arabic\">الدُّكَّانُ<\/strong> artinya \"Warung / Kedai Kecil\"."
+ },
+ {
+  "type": "matching",
+  "q": "Jodohkan tempat berbelanja dengan artinya!",
+  "pairs": [
+   {
+    "arabic": "السُّوقُ التَّقْلِيدِيُّ",
+    "meaning": "Pasar Tradisional"
+   },
+   {
+    "arabic": "السُّوبَرْمَارْكِت",
+    "meaning": "Supermarket"
+   },
+   {
+    "arabic": "المَرْكَزُ التِّجَارِيُّ",
+    "meaning": "Pusat Perbelanjaan"
+   },
+   {
+    "arabic": "الدُّكَّانُ",
+    "meaning": "Warung"
+   }
+  ],
+  "explanation": "Kosakata tempat berbelanja."
+ },
+ {
+  "type": "multiple",
+  "q": "Apa arti <strong class=\"arabic\">المَرْكَزُ التِّجَارِيُّ<\/strong>?",
+  "options": [
+   "Pasar Tradisional",
+   "Toko Kecil",
+   "Pusat Perbelanjaan / Mal",
+   "Warung"
+  ],
+  "correct": 2,
+  "explanation": "<strong class=\"arabic\">المَرْكَزُ التِّجَارِيُّ<\/strong> artinya \"Pusat Perbelanjaan\"."
+ },
+ {
+  "type": "truefalse",
+  "q": "Pernyataan berikut benar atau salah?",
+  "statement": "<strong class=\"arabic\">المَتْجَرُ<\/strong> artinya \"Toko\".",
+  "correct": true,
+  "explanation": "Benar! <strong class=\"arabic\">المَتْجَرُ<\/strong> artinya \"Toko\"."
+ },
+ {
+  "type": "fill",
+  "q": "Lengkapilah: \"Pasar Tradisional\" dalam bahasa Arab adalah...",
+  "hint": "Dimulai dengan السُّوقُ",
+  "correct": [
+   "السُّوقُ التَّقْلِيدِيُّ",
+   "السوق التقليدي"
+  ],
+  "explanation": "<strong class=\"arabic\">السُّوقُ التَّقْلِيدِيُّ<\/strong> = Pasar Tradisional."
+ },
+ {
+  "type": "multiple",
+  "q": "Manakah yang merupakan pasar modern?",
+  "options": [
+   "السُّوقُ التَّقْلِيدِيُّ",
+   "السُّوبَرْمَارْكِت",
+   "الدُّكَّانُ",
+   "السُّوقُ الصَّغِير"
+  ],
+  "correct": 1,
+  "explanation": "<strong class=\"arabic\">السُّوبَرْمَارْكِت<\/strong> adalah contoh pasar modern."
+ },
+ {
+  "type": "matching",
+  "q": "Jodohkan kata dengan artinya!",
+  "pairs": [
+   {
+    "arabic": "المَتْجَرُ",
+    "meaning": "Toko"
+   },
+   {
+    "arabic": "الدُّكَّانُ",
+    "meaning": "Warung"
+   },
+   {
+    "arabic": "المَتْجَرُ الْكَبِير",
+    "meaning": "Toko Besar"
+   },
+   {
+    "arabic": "السُّوقُ",
+    "meaning": "Pasar"
+   }
+  ],
+  "explanation": "Kosakata tempat berbelanja."
+ },
+ {
+  "type": "truefalse",
+  "q": "Pernyataan berikut benar atau salah?",
+  "statement": "<strong class=\"arabic\">المَرْكَزُ التِّجَارِيُّ<\/strong> juga dikenal dengan sebutan \"Mal\".",
+  "correct": true,
+  "explanation": "Benar! <strong class=\"arabic\">المَرْكَزُ التِّجَارِيُّ<\/strong> = Pusat Perbelanjaan = Mal."
+ }
+];
+</script>
+<script>
+let currentQuiz = { bab: 0, questions: [], current: 0, answers: [], matchStates: {} };
+
+function initQuiz(bab, questions) {
+  currentQuiz = { bab: bab, questions: questions, current: 0, answers: new Array(questions.length).fill(null), matchStates: {} };
+  renderQuizContainer();
+  showQuestion();
+}
+
+function restartQuiz() {
+  initQuiz(currentQuiz.bab, currentQuiz.questions);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuizContainer() {
+  document.getElementById('quizRoot').innerHTML = `
+    <div class="quiz-container">
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <p style="color:var(--gray); font-size:0.9rem;">Jawablah pertanyaan berikut. Feedback langsung diberikan.</p>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgress"></div></div>
+      <div id="quizContent"></div>
+    </div>
+  `;
+}
+
+function showQuestion() {
+  const q = currentQuiz.questions[currentQuiz.current];
+  const total = currentQuiz.questions.length;
+  const progress = (currentQuiz.current / total) * 100;
+  document.getElementById('quizProgress').style.width = progress + '%';
+  
+  const content = document.getElementById('quizContent');
+  let html = `
+    <div class="quiz-question">
+      <h4>Pertanyaan ${currentQuiz.current + 1} dari ${total}</h4>
+      ${q.arabic ? `<div class="q-arabic">${q.arabic}</div>` : ''}
+      <p style="margin-bottom:0.85rem; font-size:1rem;">${q.q}</p>
+  `;
+  
+  if (q.type === 'truefalse' && q.statement) {
+    html += `<div style="background:#fef3c7; border-left:4px solid var(--secondary); padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; color:#92400e; margin-bottom:0.85rem;">💬 ${q.statement}</div>`;
+  }
+  if (q.type === 'fill' && q.hint) {
+    html += `<div style="background:#fef3c7; border-left:4px solid var(--secondary); padding:0.65rem 0.85rem; border-radius:8px; font-size:0.85rem; color:#92400e; margin-bottom:0.85rem;">💡 Petunjuk: ${q.hint}</div>`;
+  }
+  
+  if (q.type === 'multiple') {
+    html += `<div class="quiz-options">${q.options.map((opt, i) => `
+      <div class="quiz-option" onclick="selectMultiple(${i})" id="opt-${i}">
+        <span class="option-letter">${String.fromCharCode(65 + i)}</span>
+        <span>${opt}</span>
+      </div>
+    `).join('')}</div>`;
+  } else if (q.type === 'truefalse') {
+    html += `<div class="tf-grid">
+      <div class="tf-btn" onclick="selectTF(true)" id="tf-true"><span class="icon">✓</span><span>BENAR</span></div>
+      <div class="tf-btn" onclick="selectTF(false)" id="tf-false"><span class="icon">✗</span><span>SALAH</span></div>
+    </div>`;
+  } else if (q.type === 'matching') {
+    currentQuiz.matchStates[currentQuiz.current] = {};
+    const shuffled = [...q.pairs.map(p => p.meaning)].sort(() => Math.random() - 0.5);
+    html += `<div class="match-container">
+      <div class="match-col">
+        <h5>📖 Bahasa Arab</h5>
+        ${q.pairs.map((p, i) => `<div class="match-item match-arabic" id="match-ar-${i}">${p.arabic}</div>`).join('')}
+      </div>
+      <div class="match-col">
+        <h5>🇮🇩 Pilih Arti</h5>
+        ${q.pairs.map((p, i) => `<div style="margin-bottom:0.4rem;">
+          <select class="match-select" onchange="selectMatch(${i}, this.value)" id="match-sel-${i}">
+            <option value="">-- Pilih --</option>
+            ${shuffled.map(m => `<option value="${m}">${m}</option>`).join('')}
+          </select>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (q.type === 'fill') {
+    html += `<input type="text" class="fill-input" id="fill-input" placeholder="اُكْتُبْ هُنَا..." autocomplete="off">`;
+  }
+  
+  html += `<div class="quiz-feedback" id="quizFeedback"></div></div>`;
+  html += `<div class="quiz-nav">
+    <button class="qbtn qbtn-outline" onclick="prevQuestion()" ${currentQuiz.current === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+    <button class="qbtn qbtn-primary" onclick="nextQuestion()">${currentQuiz.current === total - 1 ? 'Selesai ✓' : 'Selanjutnya →'}</button>
+  </div>`;
+  
+  content.innerHTML = html;
+  
+  if (q.type === 'fill') {
+    setTimeout(() => {
+      const input = document.getElementById('fill-input');
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') submitFill();
+        });
+      }
+    }, 100);
+  }
+}
+
+function selectMultiple(i) {
+  if (currentQuiz.answers[currentQuiz.current] !== null) return;
+  currentQuiz.answers[currentQuiz.current] = i;
+  const q = currentQuiz.questions[currentQuiz.current];
+  const isCorrect = i === q.correct;
+  
+  q.options.forEach((_, idx) => {
+    const el = document.getElementById(`opt-${idx}`);
+    el.classList.remove('correct', 'wrong');
+    if (idx === q.correct) el.classList.add('correct');
+    if (idx === i && !isCorrect) el.classList.add('wrong');
+  });
+  
+  showFeedback(isCorrect, q.explanation);
+}
+
+function selectTF(value) {
+  if (currentQuiz.answers[currentQuiz.current] !== null) return;
+  currentQuiz.answers[currentQuiz.current] = value;
+  const q = currentQuiz.questions[currentQuiz.current];
+  const isCorrect = value === q.correct;
+  
+  document.getElementById('tf-true').classList.remove('correct', 'wrong');
+  document.getElementById('tf-false').classList.remove('correct', 'wrong');
+  
+  if (q.correct) {
+    document.getElementById('tf-true').classList.add('correct');
+    if (!isCorrect) document.getElementById('tf-false').classList.add('wrong');
+  } else {
+    document.getElementById('tf-false').classList.add('correct');
+    if (!isCorrect) document.getElementById('tf-true').classList.add('wrong');
+  }
+  
+  showFeedback(isCorrect, q.explanation);
+}
+
+function selectMatch(pairIdx, value) {
+  if (!currentQuiz.matchStates[currentQuiz.current]) currentQuiz.matchStates[currentQuiz.current] = {};
+  currentQuiz.matchStates[currentQuiz.current][pairIdx] = value;
+  
+  const q = currentQuiz.questions[currentQuiz.current];
+  const allFilled = q.pairs.every((_, i) => currentQuiz.matchStates[currentQuiz.current][i]);
+  
+  if (allFilled && currentQuiz.answers[currentQuiz.current] === null) {
+    let allCorrect = true;
+    q.pairs.forEach((p, i) => {
+      if (currentQuiz.matchStates[currentQuiz.current][i] !== p.meaning) allCorrect = false;
+    });
+    currentQuiz.answers[currentQuiz.current] = allCorrect ? 'correct' : 'wrong';
+    
+    q.pairs.forEach((p, i) => {
+      const sel = document.getElementById(`match-sel-${i}`);
+      const arItem = document.getElementById(`match-ar-${i}`);
+      if (currentQuiz.matchStates[currentQuiz.current][i] === p.meaning) {
+        sel.style.borderColor = 'var(--success)'; sel.style.background = '#d1fae5';
+        arItem.classList.add('matched');
+      } else {
+        sel.style.borderColor = 'var(--danger)'; sel.style.background = '#fee2e2';
+        arItem.classList.add('wrong-match');
+      }
+    });
+    
+    showFeedback(allCorrect, q.explanation);
+  }
+}
+
+function submitFill() {
+  const input = document.getElementById('fill-input');
+  const value = input.value.trim();
+  if (value.length < 2) { alert('Silakan tulis jawaban Anda!'); return; }
+  if (currentQuiz.answers[currentQuiz.current] !== null) return;
+  
+  const q = currentQuiz.questions[currentQuiz.current];
+  const isCorrect = q.correct.some(ans => value === ans || value.replace(/\s/g, '') === ans.replace(/\s/g, ''));
+  currentQuiz.answers[currentQuiz.current] = value;
+  
+  input.classList.add(isCorrect ? 'correct' : 'wrong');
+  input.readOnly = true;
+  showFeedback(isCorrect, q.explanation + (isCorrect ? '' : ` Jawaban benar: <strong class="arabic">${q.correct[0]}</strong>`));
+}
+
+function showFeedback(isCorrect, explanation) {
+  const fb = document.getElementById('quizFeedback');
+  fb.className = `quiz-feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+  fb.innerHTML = `<strong>${isCorrect ? '✓ Benar! Masya Allah.' : '✗ Kurang tepat.'}</strong> ${explanation}`;
+}
+
+function prevQuestion() {
+  if (currentQuiz.current > 0) {
+    currentQuiz.current--;
+    showQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentQuiz.answers[currentQuiz.current] === null) {
+    alert('Silakan jawab pertanyaan ini terlebih dahulu!');
+    return;
+  }
+  if (currentQuiz.current < currentQuiz.questions.length - 1) {
+    currentQuiz.current++;
+    showQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  let correct = 0;
+  currentQuiz.questions.forEach((q, idx) => {
+    const ans = currentQuiz.answers[idx];
+    if (q.type === 'multiple' && ans === q.correct) correct++;
+    else if (q.type === 'truefalse' && ans === q.correct) correct++;
+    else if (q.type === 'matching' && ans === 'correct') correct++;
+    else if (q.type === 'fill') {
+      const val = ans || '';
+      if (q.correct.some(a => val === a || val.replace(/\s/g, '') === a.replace(/\s/g, ''))) correct++;
+    }
+  });
+  
+  const total = currentQuiz.questions.length;
+  const score = Math.round((correct / total) * 100);
+  let grade, gradeClass, message;
+  
+  if (score >= 85) { grade = 'A (Sangat Baik)'; gradeClass = 'grade-A'; message = 'Masya Allah, Tabarakallah! 🌟 Pemahaman Anda sangat baik!'; }
+  else if (score >= 70) { grade = 'B (Baik)'; gradeClass = 'grade-B'; message = 'Alhamdulillah! 👍 Pemahaman Anda baik.'; }
+  else if (score >= 55) { grade = 'C (Cukup)'; gradeClass = 'grade-C'; message = 'Cukup baik. Disarankan mengulang materi.'; }
+  else { grade = 'D (Perlu Belajar Lagi)'; gradeClass = 'grade-D'; message = 'Jangan menyerah! 💪 Pelajari kembali materinya.'; }
+  
+  document.getElementById('quizProgress').style.width = '100%';
+  document.getElementById('quizContent').innerHTML = `
+    <div class="quiz-result">
+      <div class="score">${score}</div>
+      <span class="grade ${gradeClass}">${grade}</span>
+      <h3>Hasil Uji Formatif Bab ${currentQuiz.bab}</h3>
+      <p>Anda menjawab <strong>${correct}</strong> dari <strong>${total}</strong> pertanyaan dengan benar.</p>
+      <p style="font-style:italic;">${message}</p>
+      <div class="result-stats">
+        <div class="result-stat"><div class="val" style="color:var(--success);">${correct}</div><div class="lbl">Benar</div></div>
+        <div class="result-stat"><div class="val" style="color:var(--danger);">${total - correct}</div><div class="lbl">Salah</div></div>
+        <div class="result-stat"><div class="val">${total}</div><div class="lbl">Total Soal</div></div>
+        <div class="result-stat"><div class="val">${score}%</div><div class="lbl">Pencapaian</div></div>
+      </div>
+      <div style="margin-top:1.5rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+        <button class="qbtn qbtn-outline" onclick="restartQuiz()">🔄 Ulangi</button>
+        <a class="qbtn qbtn-outline" href="../materi/materi-bab-${String(currentQuiz.bab).padStart(2,'0')}.html">📖 Baca Materi</a>
+        <a class="qbtn qbtn-primary" href="../indeks.html#daftar-bab">✓ Selesai</a>
+      </div>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+<script>initQuiz(QUIZ_BAB, QUIZ_DATA);</script>
+</body>
+</html>
